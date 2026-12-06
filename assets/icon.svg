@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16324f"/>
+      <stop offset="55%" stop-color="#0f2540"/>
+      <stop offset="100%" stop-color="#0b4f6c"/>
+    </linearGradient>
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d7f3ff"/>
+    </linearGradient>
+    <linearGradient id="bldgLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ecae6"/>
+      <stop offset="100%" stop-color="#2b6787"/>
+    </linearGradient>
+    <linearGradient id="bldgRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a8e0f5"/>
+      <stop offset="100%" stop-color="#265d7a"/>
+    </linearGradient>
+    <linearGradient id="cableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a8fffe"/>
+      <stop offset="50%" stop-color="#38f2ff"/>
+      <stop offset="100%" stop-color="#00c2e8"/>
+    </linearGradient>
+    <filter id="glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#04111f" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded App Icon Background -->
+  <rect x="20" y="20" width="472" height="472" rx="108" fill="url(#bgGrad)" stroke="#5cc8e6" stroke-opacity="0.35" stroke-width="6"/>
+  <rect x="26" y="26" width="460" height="230" rx="100" fill="url(#glossGrad)"/>
+
+  <!-- Cloud at Top Center -->
+  <g filter="url(#softShadow)">
+    <path d="M172 204h168c32 0 58-24 58-54 0-28-21-50-48-53-8-34-39-59-76-59-34 0-63 21-73 51-4-1-9-2-14-2-35 0-63 27-63 60 0 32 22 57 48 57z" fill="url(#cloudGrad)"/>
+  </g>
+
+  <!-- Left Building -->
+  <g filter="url(#softShadow)">
+    <!-- Back wing -->
+    <rect x="132" y="294" width="42" height="114" rx="4" fill="#1d4966"/>
+    <rect x="142" y="308" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <rect x="156" y="308" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <rect x="142" y="326" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <rect x="156" y="326" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <!-- Main tower -->
+    <polygon points="74,268 118,248 156,264 156,408 74,408" fill="url(#bldgLeft)"/>
+    <polygon points="74,268 118,248 118,408 74,408" fill="#1b435e" opacity="0.55"/>
+    <!-- Roof -->
+    <polygon points="84,260 118,244 146,256 118,268" fill="#c9f1ff"/>
+    <!-- Windows left face -->
+    <rect x="85" y="284" width="8" height="62" rx="2" fill="#8ce8ff" opacity="0.85"/>
+    <rect x="100" y="278" width="8" height="68" rx="2" fill="#8ce8ff" opacity="0.85"/>
+    <!-- Windows right face -->
+    <rect x="126" y="278" width="8" height="68" rx="2" fill="#e6faff"/>
+    <rect x="140" y="284" width="8" height="62" rx="2" fill="#e6faff"/>
+    <!-- Entrance -->
+    <rect x="126" y="376" width="22" height="32" rx="2" fill="#0d2a40"/>
+  </g>
+
+  <!-- Right Building -->
+  <g filter="url(#softShadow)">
+    <!-- Back wing -->
+    <rect x="336" y="306" width="42" height="102" rx="4" fill="#1d4966"/>
+    <rect x="346" y="320" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <rect x="360" y="320" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <rect x="346" y="338" width="8" height="8" rx="1.5" fill="#7be3ff" opacity="0.6"/>
+    <!-- Main tower -->
+    <polygon points="356,254 398,236 438,254 438,408 356,408" fill="url(#bldgRight)"/>
+    <polygon points="398,236 438,254 438,408 398,408" fill="#1b435e" opacity="0.55"/>
+    <!-- Antenna & Roof -->
+    <rect x="395" y="210" width="5" height="28" rx="2" fill="#b8f2ff"/>
+    <polygon points="366,246 398,232 428,246 398,258" fill="#c9f1ff"/>
+    <!-- Windows left face -->
+    <rect x="366" y="270" width="8" height="74" rx="2" fill="#e6faff"/>
+    <rect x="380" y="264" width="8" height="80" rx="2" fill="#e6faff"/>
+    <!-- Windows right face -->
+    <rect x="406" y="264" width="8" height="80" rx="2" fill="#8ce8ff" opacity="0.85"/>
+    <rect x="420" y="270" width="8" height="74" rx="2" fill="#8ce8ff" opacity="0.85"/>
+    <!-- Entrance -->
+    <rect x="366" y="376" width="22" height="32" rx="2" fill="#0d2a40"/>
+  </g>
+
+  <!-- Ground Baseline -->
+  <line x1="58" y1="410" x2="212" y2="410" stroke="#6ce5ff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <line x1="300" y1="410" x2="454" y2="410" stroke="#6ce5ff" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- Glowing Network Cable Connecting Both Buildings and Cloud -->
+  <g filter="url(#glow)">
+    <!-- Left branch from Left Building to Center Spine -->
+    <path d="M 192 378 L 222 378 C 246 378 256 364 256 338 L 256 226" fill="none" stroke="url(#cableGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Right branch from Right Building to Center Spine -->
+    <path d="M 320 378 L 290 378 C 266 378 256 364 256 338" fill="none" stroke="url(#cableGrad)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Inner bright core highlight -->
+    <path d="M 192 378 L 222 378 C 246 378 256 364 256 338 L 256 226" fill="none" stroke="#e8ffff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 320 378 L 290 378 C 266 378 256 364 256 338" fill="none" stroke="#e8ffff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Top RJ45 Plug into Cloud -->
+  <g transform="translate(238, 178)">
+    <rect x="0" y="0" width="36" height="38" rx="6" fill="#0f2d47" stroke="#7ff6ff" stroke-width="3.5"/>
+    <rect x="6" y="4" width="4" height="12" rx="1" fill="#7ff6ff"/>
+    <rect x="13" y="4" width="4" height="12" rx="1" fill="#7ff6ff"/>
+    <rect x="20" y="4" width="4" height="12" rx="1" fill="#7ff6ff"/>
+    <rect x="27" y="4" width="4" height="12" rx="1" fill="#7ff6ff"/>
+    <rect x="8" y="38" width="20" height="14" rx="3" fill="#2ccce4" stroke="#a8fffe" stroke-width="2"/>
+  </g>
+
+  <!-- Left RJ45 Plug into Left Building -->
+  <g transform="translate(154, 360)">
+    <rect x="0" y="0" width="34" height="36" rx="5" fill="#0f2d47" stroke="#7ff6ff" stroke-width="3.5"/>
+    <rect x="4" y="6" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="4" y="13" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="4" y="20" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="4" y="27" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="34" y="8" width="12" height="20" rx="3" fill="#2ccce4" stroke="#a8fffe" stroke-width="2"/>
+  </g>
+
+  <!-- Right RJ45 Plug into Right Building -->
+  <g transform="translate(324, 360)">
+    <rect x="0" y="0" width="34" height="36" rx="5" fill="#0f2d47" stroke="#7ff6ff" stroke-width="3.5"/>
+    <rect x="19" y="6" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="19" y="13" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="19" y="20" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="19" y="27" width="11" height="4" rx="1" fill="#7ff6ff"/>
+    <rect x="-12" y="8" width="12" height="20" rx="3" fill="#2ccce4" stroke="#a8fffe" stroke-width="2"/>
+  </g>
+</svg>

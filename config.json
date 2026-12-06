@@ -1,0 +1,23 @@
+{
+  "version": "1.1",
+  "targets": [],
+  "vpnDnsSuffixes": [],
+  "preferWired": true,
+  "waitSeconds": 45,
+  "macos": {
+    "vpnName": "IPsec",
+    "vpnUser": "",
+    "vpnPass": "",
+    "vpnSecret": "",
+    "vpnIface": "",
+    "vpnDns": ""
+  },
+  "windows": {
+    "vpnName": "",
+    "vpnUser": "",
+    "vpnPass": "",
+    "vpnAdapterKeyword": "",
+    "wiredMetric": 10,
+    "wifiMetric": 50
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "name": "vpn-alternator",
+  "version": "1.1.0",
+  "displayVersion": "1.1",
+  "description": "VPN alternator - 跨平台 VPN 分流工具（支援 macOS / Windows、IP 與網址分流、圖形化介面）",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:no-open": "node src/server.js --no-open",
+    "connect": "node src/server.js --cli connect",
+    "refresh": "node src/server.js --cli refresh",
+    "disconnect": "node src/server.js --cli disconnect",
+    "diag": "node src/server.js --cli diag",
+    "start:desktop": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:all": "electron-builder --mac --win"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.vpnalternator.app",
+    "productName": "VPN alternator",
+    "copyright": "Copyright © 2026 VPN alternator",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "public/**/*",
+      "assets/**/*",
+      "config.json",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.utilities",
+      "identity": null,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["arm64", "x64"]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "VPN alternator v1.1",
+      "artifactName": "VPN-alternator-1.1-mac-${arch}.${ext}"
+    },
+    "win": {
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "VPN alternator",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "VPN-alternator-1.1-win-${arch}-Setup.${ext}"
+    }
+  }
+}

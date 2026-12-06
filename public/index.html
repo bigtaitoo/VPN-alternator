@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPN alternator v1.1</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部列 -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/icon.svg" alt="VPN 分流圖示" class="brand-icon" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>VPN alternator</h1>
+            <span id="versionBadge" class="badge badge-version">v1.1</span>
+          </div>
+          <p class="brand-subtitle">指定 IP、網段或網址走 VPN，其餘流量維持有線 / Wi-Fi 直連</p>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <span id="osBadge" class="pill pill-os">偵測中...</span>
+        <span id="adminBadge" class="pill pill-neutral">權限確認中</span>
+        <span id="vpnStateBadge" class="pill pill-neutral">狀態更新中</span>
+        <button id="btnRefreshStatus" class="btn btn-ghost btn-sm" title="重新讀取系統狀態">重新整理</button>
+      </div>
+    </header>
+
+    <!-- 快速操作列 -->
+    <section class="action-bar card">
+      <div class="action-buttons">
+        <button id="btnConnect" class="btn btn-primary" data-mode="connect">
+          <span class="btn-dot"></span>連線並套用分流
+        </button>
+        <button id="btnRefresh" class="btn btn-secondary" data-mode="refresh">
+          重新解析並重建路由
+        </button>
+        <button id="btnDisconnect" class="btn btn-danger" data-mode="disconnect">
+          中斷連線並還原路由
+        </button>
+        <button id="btnDiag" class="btn btn-ghost" data-mode="diag">
+          網路診斷
+        </button>
+      </div>
+      <div class="route-counter">
+        <span class="counter-label">目前已生效分流路由</span>
+        <strong id="activeRoutesCount">0</strong>
+        <span class="counter-unit">條</span>
+      </div>
+    </section>
+
+    <!-- 主內容區 -->
+    <main class="main-grid">
+      <!-- 左側：目標清單與即時紀錄 -->
+      <div class="left-column">
+        <!-- IP / 網址分流目標 -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>走 VPN 的目標清單</h2>
+              <p class="card-desc">支援單一 IP（192.168.1.10）、CIDR 網段（192.168.10.0/24）、網域或完整網址（https://...）</p>
+            </div>
+            <div class="header-actions">
+              <button id="btnBatchToggle" class="btn btn-ghost btn-sm">批次匯入</button>
+            </div>
+          </div>
+
+          <form id="addTargetForm" class="add-target-row">
+            <input
+              id="inputTargetValue"
+              type="text"
+              placeholder="輸入 IP、CIDR 網段或網址（例：intranet.example.com 或 https://erp.example.com）"
+              autocomplete="off"
+              required
+            />
+            <input
+              id="inputTargetNote"
+              type="text"
+              class="input-note"
+              placeholder="備註（選填）"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary btn-sm">新增</button>
+          </form>
+
+          <!-- 批次匯入區（預設隱藏） -->
+          <div id="batchBox" class="batch-box hidden">
+            <textarea
+              id="batchTextarea"
+              rows="4"
+              placeholder="每行輸入一筆 IP、CIDR 或網址，例如：&#10;192.168.10.0/24&#10;https://intranet.example.com&#10;192.168.50.10"
+            ></textarea>
+            <div class="batch-actions">
+              <button id="btnBatchImport" type="button" class="btn btn-primary btn-sm">匯入清單</button>
+              <button id="btnBatchCancel" type="button" class="btn btn-ghost btn-sm">取消</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="targets-table">
+              <thead>
+                <tr>
+                  <th style="width:54px;">啟用</th>
+                  <th style="width:76px;">類型</th>
+                  <th>目標（IP / 網段 / 網址）</th>
+                  <th>備註 / 解析結果</th>
+                  <th style="width:128px; text-align:right;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="targetsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 即時執行紀錄 -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>即時執行紀錄</h2>
+              <p class="card-desc">顯示連線、DNS 解析與路由設定過程</p>
+            </div>
+            <div class="header-actions">
+              <button id="btnCopyLogs" class="btn btn-ghost btn-sm">複製紀錄</button>
+              <button id="btnClearLogs" class="btn btn-ghost btn-sm">清除</button>
+            </div>
+          </div>
+          <div id="logConsole" class="log-console"></div>
+        </section>
+      </div>
+
+      <!-- 右側：平台設定與生效路由 -->
+      <div class="right-column">
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>VPN 與網路設定</h2>
+              <p class="card-desc">macOS 與 Windows 設定分開儲存，方便跨裝置同步</p>
+            </div>
+            <button id="btnSaveConfig" class="btn btn-primary btn-sm">儲存設定</button>
+          </div>
+
+          <div class="os-tabs">
+            <button id="tabMac" class="os-tab" data-os="macos" type="button">macOS 設定</button>
+            <button id="tabWin" class="os-tab" data-os="windows" type="button">Windows 設定</button>
+          </div>
+
+          <!-- macOS 設定面板 -->
+          <div id="panelMac" class="settings-panel">
+            <div class="field">
+              <label for="macVpnName">內建 VPN 服務名稱（使用第三方 VPN 請留空）</label>
+              <div class="input-with-select">
+                <input id="macVpnName" type="text" placeholder="例如：IPsec" />
+                <select id="macVpnSelect" title="從系統偵測的 VPN 服務選擇">
+                  <option value="">快速選擇...</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="macVpnUser">VPN 帳號（選填）</label>
+                <input id="macVpnUser" type="text" placeholder="留空使用鑰匙圈" />
+              </div>
+              <div class="field">
+                <label for="macVpnPass">VPN 密碼（選填）</label>
+                <input id="macVpnPass" type="password" placeholder="留空使用鑰匙圈" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="macVpnSecret">共用密鑰 Secret（選填）</label>
+              <input id="macVpnSecret" type="password" placeholder="留空使用鑰匙圈" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="macVpnIface">指定 VPN 介面（選填）</label>
+                <input id="macVpnIface" type="text" placeholder="自動偵測（如 utun4）" />
+              </div>
+              <div class="field">
+                <label for="macVpnDns">自訂 VPN DNS（選填）</label>
+                <input id="macVpnDns" type="text" placeholder="自動偵測" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Windows 設定面板 -->
+          <div id="panelWin" class="settings-panel hidden">
+            <div class="field">
+              <label for="winVpnName">內建 VPN 連線名稱（使用第三方 VPN 請留空）</label>
+              <div class="input-with-select">
+                <input id="winVpnName" type="text" placeholder="例如：公司 VPN（留空為第三方模式）" />
+                <select id="winVpnSelect" title="從 Windows 偵測的 VPN 連線選擇">
+                  <option value="">快速選擇...</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="winVpnUser">rasdial 帳號（選填）</label>
+                <input id="winVpnUser" type="text" placeholder="留空使用已儲存憑證" />
+              </div>
+              <div class="field">
+                <label for="winVpnPass">rasdial 密碼（選填）</label>
+                <input id="winVpnPass" type="password" placeholder="留空使用已儲存憑證" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="winAdapterKeyword">第三方 VPN 網卡關鍵字（選填）</label>
+              <input id="winAdapterKeyword" type="text" placeholder="留空自動偵測（如 Fortinet、WireGuard）" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="winWiredMetric">有線網卡 Metric</label>
+                <input id="winWiredMetric" type="number" min="1" max="9999" value="10" />
+              </div>
+              <div class="field">
+                <label for="winWifiMetric">無線網卡 Metric</label>
+                <input id="winWifiMetric" type="number" min="1" max="9999" value="50" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 共用進階設定 -->
+          <div class="divider-label">共用分流選項</div>
+          <div class="field">
+            <label for="vpnDnsSuffixes">內部網域 DNS 後綴（以逗號分隔，選填）</label>
+            <input id="vpnDnsSuffixes" type="text" placeholder="例：.corp.example.com, .example.local" />
+          </div>
+          <div class="field-row align-center">
+            <label class="checkbox-label">
+              <input id="preferWired" type="checkbox" checked />
+              <span>一般流量優先走有線網路（斷線改走 Wi-Fi）</span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="waitSeconds">等待 VPN 上線逾時秒數</label>
+            <input id="waitSeconds" type="number" min="5" max="300" value="45" />
+          </div>
+        </section>
+
+        <!-- 目前生效路由 -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2>目前生效的分流路由</h2>
+              <p class="card-desc">最近一次套用至本機系統的路由清單</p>
+            </div>
+          </div>
+          <div id="activeRoutesList" class="routes-list">
+            <div class="empty-hint">目前尚未套用分流路由</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 網路診斷報告視窗 -->
+  <div id="diagModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>網路診斷報告</h3>
+        <div class="header-actions">
+          <button id="btnCopyDiag" class="btn btn-ghost btn-sm">複製報告</button>
+          <button id="btnCloseDiag" class="btn btn-primary btn-sm">關閉</button>
+        </div>
+      </div>
+      <pre id="diagOutput" class="diag-pre"></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

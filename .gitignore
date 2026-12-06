@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Build outputs ( installers > 100MB should be uploaded to GitHub Releases )
+dist/
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor & temp files
+.vscode/
+.idea/
+*.swp
+*.tmp
+.env
